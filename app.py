@@ -20,9 +20,23 @@ st.set_page_config(
 # 2. LOAD MODEL
 # ----------------------------------
 
+
+from pathlib import Path
+
 @st.cache_resource
 def load_model():
-    return joblib.load("models/churn_model.joblib")
+    model_path = Path("models/churn_model.joblib")
+
+    if not model_path.exists():
+        model_path = Path("churn_model.joblib")
+
+    if not model_path.exists():
+        raise FileNotFoundError(
+            "Model file not found. Check the models folder."
+        )
+
+    return joblib.load(model_path)
+
 
 bundle = load_model()
 
