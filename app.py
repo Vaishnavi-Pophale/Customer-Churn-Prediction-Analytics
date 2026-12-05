@@ -24,17 +24,10 @@ st.set_page_config(
 from pathlib import Path
 
 @st.cache_resource
+@st.cache_resource
 def load_model():
-    model_path = Path("models/churn_model.joblib")
-
-    if not model_path.exists():
-        model_path = Path("churn_model.joblib")
-
-    if not model_path.exists():
-        raise FileNotFoundError(
-            "Model file not found. Check the models folder."
-        )
-
+    BASE_DIR = Path(__file__).resolve().parent
+    model_path = BASE_DIR / "models" / "churn_model.joblib"
     return joblib.load(model_path)
 
 
