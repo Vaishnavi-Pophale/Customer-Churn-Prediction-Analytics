@@ -24,17 +24,25 @@ st.set_page_config(
 from pathlib import Path
 
 @st.cache_resource
-@st.cache_resource
 def load_model():
     BASE_DIR = Path(__file__).resolve().parent
-    model_path = BASE_DIR / "models" / "churn_model.joblib"
+
+    possible_paths = [
+        BASE_DIR / "models" / "churn_model.joblib",
+        BASE_DIR / "churn_model.joblib"
+    ]
+
+    model_path = next(
+        (path for path in possible_paths if path.is_file()),
+        None
+    )
+
+    if model_path is None:
+        raise FileNotFoundError(
+            "Model file not found. Please check the GitHub repository."
+        )
+
     return joblib.load(model_path)
-
-
-bundle = load_model()
-
-model = bundle["model"]
-feature_columns = bundle["feature_columns"]
 
 # ----------------------------------
 # 3. CUSTOM CSS
