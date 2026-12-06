@@ -147,7 +147,8 @@ if uploaded_file is not None:
             errors="coerce"
         )
 
-    X = X.reindex(columns=feature_columns)
+    feature_columns = model.feature_names_in_
+    X = X.reindex(columns=feature_columns, fill_value=0)
 
     # Predictions
     predictions = model.predict(X)
